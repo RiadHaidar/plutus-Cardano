@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+vent/
+venv/
+ENV/
+env/
+
+# Environment variables (contains API tokens)
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated protobuf files (optional - you can include them)
+# plutus_pb2.py
+# plutus_pb2_grpc.py

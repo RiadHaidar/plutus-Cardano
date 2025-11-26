@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package plutus;
+
+// Request message for chat endpoint
+message ChatRequest {
+  string message = 1;           // Required: User's text message
+  string image_url = 2;         // Optional: URL of image for vision models
+}
+
+// Token usage statistics
+message TokenUsage {
+  int32 prompt_tokens = 1;      // Number of tokens in the prompt
+  int32 completion_tokens = 2;  // Number of tokens in the completion
+  int32 total_tokens = 3;       // Total tokens used
+}
+
+// Response message containing AI response
+message ChatResponse {
+  string response = 1;          // AI-generated response text
+  string finish_reason = 2;     // Reason for completion (e.g., "stop", "length")
+  string model = 3;             // Model name used for generation
+  TokenUsage usage = 4;         // Token usage information
+}
+
+// Health check request (empty)
+message HealthRequest {}
+
+// Health check response
+message HealthResponse {
+  string status = 1;            // Service status (e.g., "healthy")
+  string service = 2;           // Service name
+  string model = 3;             // Model name being used
+}
+
+// Plutus AI Service definition
+service PlutusService {
+  // Chat with the AI model (supports text and optional image)
+  rpc Chat(ChatRequest) returns (ChatResponse);
+
+  // Health check endpoint
+  rpc HealthCheck(HealthRequest) returns (HealthResponse);
+}
